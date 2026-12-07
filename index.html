@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamensk Sound</title>
+  <style>
+    /* ===== Базовые настройки ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --text: #f3f4f6;
+      --muted: #d1d5db;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ===== Слайд-шоу на фоне ===== */
+    .slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .slideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .slideshow img.active { opacity: 1; }
+
+    /* Тёмная вуаль поверх фото, чтобы текст читался */
+    .slideshow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+    }
+
+    /* ===== Шапка ===== */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, .55);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      z-index: 100;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      text-shadow: 0 0 12px rgba(255,255,255,.6);
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav a:hover { color: var(--white); }
+
+    /* ===== Hero ===== */
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      color: var(--white);
+      text-shadow: 0 2px 12px rgba(0,0,0,.8);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 640px;
+      margin: 0 auto;
+      opacity: .95;
+    }
+
+    /* ===== Секции ===== */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 70px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: var(--white);
+      text-shadow: 0 2px 10px rgba(0,0,0,.8);
+    }
+
+    /* Карточки */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, .55);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 28px;
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    .card h3 { margin-bottom: 10px; color: var(--white); }
+    .card p  { color: var(--muted); }
+
+    /* ===== Контакты ===== */
+    .contact {
+      text-align: center;
+      background: rgba(0, 0, 0, .55);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 40px;
+    }
+
+    .contact a { color: var(--white); font-weight: 600; }
+
+    /* ===== Футер ===== */
+    footer {
+      background: rgba(0, 0, 0, .75);
+      color: #aaaaaa;
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 40px;
+    }
+
+    /* Мобильное меню */
+    @media (max-width: 600px) {
+      .nav { justify-content: center; }
+      .nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновое слайд-шоу -->
+  <div class="slideshow">
+    <img src="slide1.png" alt="" class="active">
+    <img src="slide2.jpg" alt="">
+    <img src="slide3.png" alt=""> 
+    <!-- Чтобы добавить кадр, вставьте ещё строку: <img src="slide3.png" alt=""> -->
+  </div>
+
+  <!-- Шапка -->
+  <header>
+    <nav class="nav">
+      <a href="#" class="logo">Kamensk Sound</a>
+      <ul>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Главный экран -->
+  <div class="hero">
+    <h1>Привет, друг!</h1>
+    <p>Мы — Российская рок-группа Kamensk Sound из Каменска-Уральского. Мы пишем в жанрах Metal, Punk, Rock и т.д.</p>
+  </div>
+
+  <!-- О нас -->
+  <section id="about">
+    <h2>О нас</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Кто мы</h3>
+        <p>Kamensk Sound — Российская рок-группа из Каменска-Уральского.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сотрудничество -->
+  <section id="contacts">
+    <h2>Сотрудничество</h2>
+    <div class="contact">
+      <p>Почта: <a href="mailto:kamensk.sound@mail.ru">kamensk.sound@mail.ru</a></p>
+      <p>Телефон: <a href="tel:+79922739427">+7 (992) 273-94-27</a></p>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <p>© 2026 Kamensk Sound</p>
+  </footer>
+
+  <script>
+    // Переключение слайдов каждые 6 секунд
+    const slides = document.querySelectorAll(".slideshow img");
+    let current = 0;
+
+    setInterval(() => {
+      slides[current].classList.remove("active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("active");
+    }, 6000);
+  </script>
+
+</body>
+</html>
